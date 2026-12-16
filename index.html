@@ -7,9 +7,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Máy Đo Tiếng Ồn Offline (dBA)</title>
   <style>
-    /* ==========================================================================
-       THIẾT LẬP BIẾN MÀU & GIAO DIỆN CƠ BẢN (TỐI ƯU PC, ANDROID & IPHONE)
-       ========================================================================== */
     :root {
       --bg-primary: #0f172a;
       --bg-secondary: #1e293b;
@@ -19,16 +16,15 @@
       --text-secondary: #94a3b8;
       --border-color: #334155;
 
-      /* Màu sắc phân loại mức tiếng ồn */
-      --level-1-color: #10b981;      /* < 35 dBA: Xanh lá dịu */
+      --level-1-color: #10b981;
       --level-1-bg: rgba(16, 185, 129, 0.14);
       --level-1-border: rgba(16, 185, 129, 0.45);
 
-      --level-2-color: #f59e0b;      /* 35 - 50 dBA: Vàng cam */
+      --level-2-color: #f59e0b;
       --level-2-bg: rgba(245, 158, 11, 0.14);
       --level-2-border: rgba(245, 158, 11, 0.45);
 
-      --level-over-color: #ef4444;   /* > 50 dBA: Đỏ cảnh báo */
+      --level-over-color: #ef4444;
       --level-over-bg: rgba(239, 68, 68, 0.16);
       --level-over-border: rgba(239, 68, 68, 0.5);
 
@@ -54,7 +50,7 @@
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom)) 14px;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom)) 12px;
       overflow-x: hidden;
     }
 
@@ -63,12 +59,9 @@
       max-width: 680px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* ==========================================================================
-       HEADER & TRẠNG THÁI KẾT NỐI
-       ========================================================================== */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -76,14 +69,14 @@
       align-items: center;
       gap: 10px;
       background: var(--bg-card);
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-lg);
     }
 
     .title-group h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       display: flex;
@@ -92,7 +85,7 @@
     }
 
     .title-group p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -101,9 +94,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       background: rgba(148, 163, 184, 0.15);
       color: var(--text-secondary);
@@ -134,17 +127,14 @@
       50% { opacity: 0.45; transform: scale(1.25); }
     }
 
-    /* ==========================================================================
-       THÔNG BÁO HƯỚNG DẪN / LỖI MICRO (ĐẶC BIỆT CHO IPHONE & ANDROID)
-       ========================================================================== */
     .alert-box {
       display: none;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fecaca;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .alert-box.show {
@@ -160,18 +150,16 @@
     .alert-box ul {
       margin-left: 18px;
       margin-top: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #e2e8f0;
     }
 
-    /* ==========================================================================
-       KHỐI ĐỒNG HỒ ĐO CHÍNH (GAUGE + SỐ DBA LỚN + NHÃN TRẠNG THÁI BÊN TRONG)
-       ========================================================================== */
+    /* KHỐI ĐỒNG HỒ ĐO CHÍNH */
     .meter-card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
-      padding: 20px 18px;
+      padding: 14px 16px 16px 16px;
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
@@ -179,10 +167,43 @@
       transition: border-color 0.3s ease;
     }
 
+    /* 4 CHỈ SỐ THỐNG KÊ ĐƯA LÊN TRÊN CÙNG TRONG KHUNG ĐỒNG HỒ */
+    .stats-grid-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .stat-box-mini {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+    }
+
+    .stat-num {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
     .gauge-wrapper {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -196,7 +217,7 @@
 
     .gauge-center-text {
       position: absolute;
-      top: 48px;
+      top: 34px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -207,7 +228,7 @@
     }
 
     .db-value {
-      font-size: 3.3rem;
+      font-size: 3.05rem;
       font-weight: 800;
       line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -217,17 +238,132 @@
     }
 
     .db-unit {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-top: 3px;
+      margin-top: 2px;
       letter-spacing: 0.04em;
     }
 
-    /* Nhãn phân loại trạng thái nằm gọn ngay dưới dBA bên trong đồng hồ */
+    /* ĐỒNG HỒ ĐẾM NGƯỢC (PHÚT : GIÂY) */
+    .countdown-inline-box {
+      margin-top: 5px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 3;
+    }
+
+    .countdown-inline-box.is-finished {
+      border-color: var(--level-over-color);
+      background: rgba(239, 68, 68, 0.22);
+      animation: blinkAlert 0.9s infinite;
+    }
+
+    @keyframes blinkAlert {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .countdown-main-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .countdown-time {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+      min-width: 56px;
+    }
+
+    .countdown-inline-box.is-finished .countdown-time {
+      color: #fca5a5;
+    }
+
+    .cd-mini-btn {
+      min-height: 26px;
+      height: 26px;
+      padding: 0 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      gap: 2px;
+    }
+
+    .cd-mini-btn:hover {
+      background: #334155;
+    }
+
+    .cd-mini-btn.cd-start {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .cd-mini-btn.cd-running {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .countdown-setup-row {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .countdown-setup-row.open {
+      display: flex;
+    }
+
+    .cd-input {
+      width: 44px;
+      height: 26px;
+      background: #1e293b;
+      color: var(--text-primary);
+      border: 1px solid #475569;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .cd-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .cd-apply-btn {
+      min-height: 26px;
+      height: 26px;
+      padding: 0 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 6px;
+      background: #0284c7;
+      color: #ffffff;
+    }
+
     .gauge-status-inline {
-      margin-top: 6px;
-      padding: 4px 12px;
+      margin-top: 5px;
+      padding: 3px 11px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.12);
       border: 1px solid var(--border-color);
@@ -237,17 +373,17 @@
     }
 
     .gauge-status-title {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: 0.02em;
     }
 
     .gauge-status-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       opacity: 0.92;
-      line-height: 1.2;
+      line-height: 1.15;
       margin-top: 1px;
     }
 
@@ -269,16 +405,15 @@
       color: #f87171;
     }
 
-    /* Thanh mức tuyến tính trực quan bổ trợ */
     .level-bar-container {
       width: 100%;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
     .level-bar-track {
       position: relative;
       width: 100%;
-      height: 14px;
+      height: 12px;
       background: #0f172a;
       border-radius: 999px;
       overflow: hidden;
@@ -293,7 +428,6 @@
       transition: width 0.1s linear, background-color 0.2s ease;
     }
 
-    /* Vạch chia 35 dBA và 50 dBA trên thanh (thang đo 0 - 90 dBA) */
     .marker-35, .marker-50 {
       position: absolute;
       top: 0;
@@ -302,43 +436,40 @@
       background: rgba(255, 255, 255, 0.7);
       z-index: 2;
     }
-    .marker-35 { left: 38.88%; } /* 35 / 90 */
-    .marker-50 { left: 55.55%; } /* 50 / 90 */
+    .marker-35 { left: 38.88%; }
+    .marker-50 { left: 55.55%; }
 
     .level-bar-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
-      margin-top: 6px;
+      margin-top: 4px;
       position: relative;
     }
 
-    /* ==========================================================================
-       NÚT ĐIỀU KHIỂN (BẮT ĐẦU / TẠM DỪNG / RESET)
-       ========================================================================== */
     .controls-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       width: 100%;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     button {
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
-      min-height: 48px;
+      min-height: 44px;
       touch-action: manipulation;
     }
 
@@ -370,179 +501,170 @@
     }
 
     /* ==========================================================================
-       BỘ ĐIỀU CHỈNH ĐỘ NHẠY MICRO (-30 ĐẾN +30 DB)
+       BỘ ĐIỀU CHỈNH ĐỘ NHẠY MICRO (-30 ĐẾN +30 DB) — THU GỌN (COMPACT)
        ========================================================================== */
-    .gain-panel {
+    .gain-panel-compact {
       width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: var(--radius-md);
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .gain-header {
+    .gain-compact-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
     }
 
-    .gain-title {
-      font-size: 0.88rem;
+    .gain-title-compact {
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--text-primary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gain-right-group {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .gain-badge {
-      font-size: 0.85rem;
+    .gain-badge-compact {
+      font-size: 0.75rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 3px 10px;
+      padding: 1px 8px;
       border-radius: 999px;
     }
 
-    .gain-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .btn-reset-gain-compact {
+      min-height: 22px;
+      height: 22px;
+      padding: 0 7px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
     }
 
-    .btn-step {
-      width: 44px;
-      height: 44px;
-      min-height: 44px;
+    .btn-reset-gain-compact:hover {
+      background: #334155;
+    }
+
+    .gain-controls-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-step-compact {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
       padding: 0;
-      font-size: 1.3rem;
+      font-size: 1.05rem;
       font-weight: 700;
       background: var(--bg-secondary);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 7px;
       flex-shrink: 0;
     }
 
-    .btn-step:hover {
+    .btn-step-compact:hover {
       background: #334155;
     }
 
-    input[type="range"].gain-slider {
+    .gain-limit-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    input[type="range"].gain-slider-compact {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
+      height: 6px;
       background: #334155;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
     }
 
-    input[type="range"].gain-slider::-webkit-slider-thumb {
+    input[type="range"].gain-slider-compact::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #38bdf8;
-      border: 3px solid #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      border: 2px solid #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
       cursor: pointer;
     }
 
-    input[type="range"].gain-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
+    input[type="range"].gain-slider-compact::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #38bdf8;
-      border: 3px solid #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      border: 2px solid #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
       cursor: pointer;
-    }
-
-    .gain-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-    }
-
-    .btn-reset-gain {
-      min-height: 28px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-    }
-
-    /* ==========================================================================
-       4 CHỈ SỐ THỐNG KÊ (CURRENT / MIN / AVG / MAX)
-       ========================================================================== */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
     }
 
     @media (max-width: 520px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .stats-grid-top {
+        gap: 6px;
+      }
+      .stat-box-mini {
+        padding: 6px 4px;
+      }
+      .stat-label {
+        font-size: 0.62rem;
+      }
+      .stat-num {
+        font-size: 1.02rem;
       }
       .gauge-center-text {
-        top: 38px;
+        top: 26px;
       }
       .db-value {
-        font-size: 2.8rem;
+        font-size: 2.55rem;
+      }
+      .level-bar-container {
+        margin-top: 30px;
       }
     }
 
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-num {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ==========================================================================
-       BẢNG CHÚ THÍCH 2 MỨC + CẢNH BÁO VƯỢT NGƯỠNG
-       ========================================================================== */
     .card-section {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: var(--shadow-lg);
     }
 
     .section-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--text-primary);
       display: flex;
       justify-content: space-between;
@@ -552,15 +674,15 @@
     .legend-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid var(--border-color);
@@ -570,37 +692,36 @@
     .legend-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .color-swatch {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 4px;
       flex-shrink: 0;
     }
 
     .legend-name {
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .legend-sub {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
     .legend-tag {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.15);
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
-    /* Highlight hàng chú thích đang active */
     .legend-item.active-1 {
       border-color: var(--level-1-color);
       background: var(--level-1-bg);
@@ -631,11 +752,10 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- HEADER -->
     <header>
       <div class="title-group">
         <h1>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
             <line x1="12" y1="19" x2="12" y2="22"></line>
@@ -650,41 +770,76 @@
       </div>
     </header>
 
-    <!-- THÔNG BÁO LỖI MICRO -->
     <div id="alertBox" class="alert-box" role="alert">
       <strong id="alertTitle">Không thể truy cập Micro</strong>
       <p id="alertMessage">Vui lòng cấp quyền sử dụng Micro để ứng dụng có thể đo mức tiếng ồn.</p>
       <ul id="alertTips" style="display: none;"></ul>
     </div>
 
-    <!-- ĐỒNG HỒ ĐO CHÍNH -->
     <section id="meterCard" class="meter-card">
+      <!-- 4 CHỈ SỐ THỐNG KÊ ĐƯA LÊN TRÊN CÙNG TRONG KHUNG -->
+      <div class="stats-grid-top" aria-label="Thống kê chỉ số âm thanh">
+        <div class="stat-box-mini">
+          <div class="stat-label">Hiện tại</div>
+          <div id="statCurrent" class="stat-num">--</div>
+        </div>
+        <div class="stat-box-mini">
+          <div class="stat-label">Thấp nhất (Min)</div>
+          <div id="statMin" class="stat-num">--</div>
+        </div>
+        <div class="stat-box-mini">
+          <div class="stat-label">Trung bình (Avg)</div>
+          <div id="statAvg" class="stat-num">--</div>
+        </div>
+        <div class="stat-box-mini">
+          <div class="stat-label">Cao nhất (Max)</div>
+          <div id="statMax" class="stat-num">--</div>
+        </div>
+      </div>
+
       <div class="gauge-wrapper">
-        <svg class="gauge-svg" viewBox="0 0 300 185">
-          <!-- Vòng nền đồng hồ -->
+        <svg class="gauge-svg" viewBox="0 0 300 205">
           <path
-            d="M 25 155 A 125 125 0 0 1 275 155"
+            d="M 20 165 A 130 130 0 0 1 280 165"
             fill="none"
             stroke="#0f172a"
             stroke-width="22"
             stroke-linecap="round"
           />
-          <!-- Vòng đo động -->
           <path
             id="gaugeActiveArc"
-            d="M 25 155 A 125 125 0 0 1 275 155"
+            d="M 20 165 A 130 130 0 0 1 280 165"
             fill="none"
             stroke="#10b981"
             stroke-width="22"
             stroke-linecap="round"
-            stroke-dasharray="392.7"
-            stroke-dashoffset="392.7"
+            stroke-dasharray="408.4"
+            stroke-dashoffset="408.4"
             style="transition: stroke-dashoffset 0.12s linear, stroke 0.25s ease;"
           />
         </svg>
         <div class="gauge-center-text">
           <div id="dbDisplay" class="db-value">--.-</div>
           <div class="db-unit">dBA</div>
+
+          <!-- ĐỒNG HỒ ĐẾM NGƯỢC (PHÚT : GIÂY) -->
+          <div id="countdownBox" class="countdown-inline-box" aria-label="Đồng hồ đếm ngược">
+            <div class="countdown-main-row">
+              <span title="Đồng hồ đếm ngược" style="font-size: 0.85rem;">⏱</span>
+              <span id="countdownDisplay" class="countdown-time">05:00</span>
+              <button id="cdToggleBtn" class="cd-mini-btn cd-start" type="button" title="Chạy / Tạm dừng đếm ngược">▶</button>
+              <button id="cdResetBtn" class="cd-mini-btn" type="button" title="Đặt lại thời gian">↺</button>
+              <button id="cdSettingsBtn" class="cd-mini-btn" type="button" title="Cài đặt phút và giây">⚙</button>
+            </div>
+            <div id="cdSetupRow" class="countdown-setup-row">
+              <input id="cdMinInput" class="cd-input" type="number" min="0" max="99" value="5" aria-label="Phút" />
+              <span>phút</span>
+              <input id="cdSecInput" class="cd-input" type="number" min="0" max="59" value="0" aria-label="Giây" />
+              <span>giây</span>
+              <button id="cdApplyBtn" class="cd-apply-btn" type="button">Lưu</button>
+            </div>
+          </div>
+
           <div id="gaugeStatusBadge" class="gauge-status-inline">
             <div id="gaugeStatusTitle" class="gauge-status-title">SẴN SÀNG</div>
             <div id="gaugeStatusSub" class="gauge-status-sub">Nhấn "Bắt đầu đo"</div>
@@ -692,7 +847,6 @@
         </div>
       </div>
 
-      <!-- Thanh mức tuyến tính -->
       <div class="level-bar-container">
         <div class="level-bar-track">
           <div class="marker-35" title="Ngưỡng 35 dBA"></div>
@@ -707,7 +861,6 @@
         </div>
       </div>
 
-      <!-- Nút điều khiển -->
       <div class="controls-row">
         <button id="toggleBtn" class="btn-primary" type="button">
           <span id="toggleIcon">▶</span>
@@ -719,11 +872,11 @@
         </button>
       </div>
 
-      <!-- BỘ ĐIỀU CHỈNH ĐỘ NHẠY MICRO (-30 ĐẾN +30 DB) -->
-      <div class="gain-panel">
-        <div class="gain-header">
-          <span class="gain-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- BỘ CHỈNH ĐỘ NHẠY THU GỌN (VẪN GIỮ NGUYÊN DAO ĐỘNG -30 ĐẾN +30 dB) -->
+      <div class="gain-panel-compact">
+        <div class="gain-compact-top">
+          <span class="gain-title-compact">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="21" x2="4" y2="14"></line>
               <line x1="4" y1="10" x2="4" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="12"></line>
@@ -734,16 +887,20 @@
               <line x1="9" y1="8" x2="15" y2="8"></line>
               <line x1="17" y1="16" x2="23" y2="16"></line>
             </svg>
-            Độ nhạy Micro (Hiệu chỉnh)
+            Độ nhạy Micro (-30 ~ +30 dB)
           </span>
-          <span id="gainValueBadge" class="gain-badge">0.0 dB</span>
+          <div class="gain-right-group">
+            <span id="gainValueBadge" class="gain-badge-compact">0.0 dB</span>
+            <button id="gainResetBtn" class="btn-reset-gain-compact" type="button">Về 0</button>
+          </div>
         </div>
 
-        <div class="gain-controls">
-          <button id="gainDecBtn" class="btn-step" type="button" aria-label="Giảm độ nhạy">−</button>
+        <div class="gain-controls-compact">
+          <button id="gainDecBtn" class="btn-step-compact" type="button" aria-label="Giảm độ nhạy">−</button>
+          <span class="gain-limit-tag">-30</span>
           <input
             id="gainSlider"
-            class="gain-slider"
+            class="gain-slider-compact"
             type="range"
             min="-30"
             max="30"
@@ -751,44 +908,18 @@
             value="0"
             aria-label="Thanh chỉnh độ nhạy micro từ -30 đến +30 dB"
           />
-          <button id="gainIncBtn" class="btn-step" type="button" aria-label="Tăng độ nhạy">+</button>
-        </div>
-
-        <div class="gain-footer">
-          <span>-30 dB (Giảm) &nbsp;|&nbsp; +30 dB (Tăng)</span>
-          <button id="gainResetBtn" class="btn-reset-gain" type="button">Về 0 dB</button>
+          <span class="gain-limit-tag">+30</span>
+          <button id="gainIncBtn" class="btn-step-compact" type="button" aria-label="Tăng độ nhạy">+</button>
         </div>
       </div>
     </section>
 
-    <!-- 4 CHỈ SỐ THỐNG KÊ -->
-    <section class="stats-grid" aria-label="Thống kê chỉ số âm thanh">
-      <div class="stat-box">
-        <div class="stat-label">Hiện tại</div>
-        <div id="statCurrent" class="stat-num">--</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Thấp nhất (Min)</div>
-        <div id="statMin" class="stat-num">--</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Trung bình (Avg)</div>
-        <div id="statAvg" class="stat-num">--</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Cao nhất (Max)</div>
-        <div id="statMax" class="stat-num">--</div>
-      </div>
-    </section>
-
-    <!-- BẢNG CHÚ THÍCH 2 MỨC & CẢNH BÁO VƯỢT NGƯỠNG -->
     <section class="card-section">
       <div class="section-title">
         <span>Bảng phân loại mức tiếng ồn</span>
-        <span style="font-size: 0.78rem; color: var(--text-secondary); font-weight: 500;">Tự động nhận diện</span>
+        <span style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 500;">Tự động nhận diện</span>
       </div>
       <div class="legend-list">
-        <!-- Mức 1: Dưới 35 dBA -->
         <div id="legendLevel1" class="legend-item">
           <div class="legend-left">
             <span class="color-swatch" style="background: var(--level-1-color);"></span>
@@ -800,7 +931,6 @@
           <span id="tagLevel1" class="legend-tag">&lt; 35 dBA</span>
         </div>
 
-        <!-- Mức 2: Từ 35 đến 50 dBA -->
         <div id="legendLevel2" class="legend-item">
           <div class="legend-left">
             <span class="color-swatch" style="background: var(--level-2-color);"></span>
@@ -812,7 +942,6 @@
           <span id="tagLevel2" class="legend-tag">35 - 50 dBA</span>
         </div>
 
-        <!-- Vượt ngưỡng: Trên 50 dBA -->
         <div id="legendOver" class="legend-item">
           <div class="legend-left">
             <span class="color-swatch" style="background: var(--level-over-color);"></span>
@@ -828,86 +957,227 @@
   </div>
 
   <script>
-    /**
-     * ============================================================================
-     * ỨNG DỤNG ĐO TIẾNG ỒN OFFLINE (TƯƠNG THÍCH PC, ANDROID & IPHONE/IPAD)
-     * - Hỗ trợ chỉnh độ nhạy micro từ -30 dB đến +30 dB
-     * - Khởi tạo AudioContext đồng bộ trong thao tác chạm (bắt buộc cho iOS Safari)
-     * ============================================================================
-     */
     (function () {
-      // Các phần tử DOM
-      const toggleBtn = document.getElementById("toggleBtn");
-      const toggleIcon = document.getElementById("toggleIcon");
-      const toggleText = document.getElementById("toggleText");
-      const resetBtn = document.getElementById("resetBtn");
+      var toggleBtn = document.getElementById("toggleBtn");
+      var toggleIcon = document.getElementById("toggleIcon");
+      var toggleText = document.getElementById("toggleText");
+      var resetBtn = document.getElementById("resetBtn");
 
-      const micStatusPill = document.getElementById("micStatusPill");
-      const micStatusText = document.getElementById("micStatusText");
-      const alertBox = document.getElementById("alertBox");
-      const alertTitle = document.getElementById("alertTitle");
-      const alertMessage = document.getElementById("alertMessage");
-      const alertTips = document.getElementById("alertTips");
+      var micStatusPill = document.getElementById("micStatusPill");
+      var micStatusText = document.getElementById("micStatusText");
+      var alertBox = document.getElementById("alertBox");
+      var alertTitle = document.getElementById("alertTitle");
+      var alertMessage = document.getElementById("alertMessage");
+      var alertTips = document.getElementById("alertTips");
 
-      const dbDisplay = document.getElementById("dbDisplay");
-      const gaugeActiveArc = document.getElementById("gaugeActiveArc");
-      const levelBarFill = document.getElementById("levelBarFill");
-      const meterCard = document.getElementById("meterCard");
+      var dbDisplay = document.getElementById("dbDisplay");
+      var gaugeActiveArc = document.getElementById("gaugeActiveArc");
+      var levelBarFill = document.getElementById("levelBarFill");
+      var meterCard = document.getElementById("meterCard");
 
-      const gaugeStatusBadge = document.getElementById("gaugeStatusBadge");
-      const gaugeStatusTitle = document.getElementById("gaugeStatusTitle");
-      const gaugeStatusSub = document.getElementById("gaugeStatusSub");
+      var gaugeStatusBadge = document.getElementById("gaugeStatusBadge");
+      var gaugeStatusTitle = document.getElementById("gaugeStatusTitle");
+      var gaugeStatusSub = document.getElementById("gaugeStatusSub");
 
-      const statCurrent = document.getElementById("statCurrent");
-      const statMin = document.getElementById("statMin");
-      const statAvg = document.getElementById("statAvg");
-      const statMax = document.getElementById("statMax");
+      var statCurrent = document.getElementById("statCurrent");
+      var statMin = document.getElementById("statMin");
+      var statAvg = document.getElementById("statAvg");
+      var statMax = document.getElementById("statMax");
 
-      const legendLevel1 = document.getElementById("legendLevel1");
-      const legendLevel2 = document.getElementById("legendLevel2");
-      const legendOver = document.getElementById("legendOver");
-      const tagLevel1 = document.getElementById("tagLevel1");
-      const tagLevel2 = document.getElementById("tagLevel2");
-      const tagOver = document.getElementById("tagOver");
+      var legendLevel1 = document.getElementById("legendLevel1");
+      var legendLevel2 = document.getElementById("legendLevel2");
+      var legendOver = document.getElementById("legendOver");
+      var tagLevel1 = document.getElementById("tagLevel1");
+      var tagLevel2 = document.getElementById("tagLevel2");
+      var tagOver = document.getElementById("tagOver");
 
-      // Phần tử điều chỉnh độ nhạy
-      const gainSlider = document.getElementById("gainSlider");
-      const gainValueBadge = document.getElementById("gainValueBadge");
-      const gainDecBtn = document.getElementById("gainDecBtn");
-      const gainIncBtn = document.getElementById("gainIncBtn");
-      const gainResetBtn = document.getElementById("gainResetBtn");
+      var gainSlider = document.getElementById("gainSlider");
+      var gainValueBadge = document.getElementById("gainValueBadge");
+      var gainDecBtn = document.getElementById("gainDecBtn");
+      var gainIncBtn = document.getElementById("gainIncBtn");
+      var gainResetBtn = document.getElementById("gainResetBtn");
 
-      // Hằng số đồng hồ đo SVG
-      const ARC_LENGTH = 392.7;
-      const MAX_SCALE_DB = 90;
-      const GAIN_STORAGE_KEY = "noise_meter_mic_gain_offset";
+      var countdownBox = document.getElementById("countdownBox");
+      var countdownDisplay = document.getElementById("countdownDisplay");
+      var cdToggleBtn = document.getElementById("cdToggleBtn");
+      var cdResetBtn = document.getElementById("cdResetBtn");
+      var cdSettingsBtn = document.getElementById("cdSettingsBtn");
+      var cdSetupRow = document.getElementById("cdSetupRow");
+      var cdMinInput = document.getElementById("cdMinInput");
+      var cdSecInput = document.getElementById("cdSecInput");
+      var cdApplyBtn = document.getElementById("cdApplyBtn");
 
-      // Nhận diện thiết bị iOS (iPhone / iPad)
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      var ARC_LENGTH = 408.4;
+      var MAX_SCALE_DB = 90;
+      var GAIN_STORAGE_KEY = "noise_meter_mic_gain_offset";
+      var CD_STORAGE_KEY = "noise_meter_countdown_seconds";
+
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-      // Biến trạng thái Audio, WakeLock & Thống kê
-      let audioContext = null;
-      let analyserNode = null;
-      let microphoneStream = null;
-      let sourceNode = null;
-      let isRunning = false;
-      let animationFrameId = null;
-      let wakeLock = null;
+      var audioContext = null;
+      var analyserNode = null;
+      var microphoneStream = null;
+      var sourceNode = null;
+      var isRunning = false;
+      var animationFrameId = null;
+      var wakeLock = null;
 
-      // Giá trị bù độ nhạy (-30 đến +30 dB)
-      let micGainOffset = 0;
+      var micGainOffset = 0;
 
-      // Dữ liệu thống kê
-      let minDb = Infinity;
-      let maxDb = -Infinity;
-      let sumDb = 0;
-      let sampleCount = 0;
-      let smoothedDb = null;
+      var minDb = Infinity;
+      var maxDb = -Infinity;
+      var sumDb = 0;
+      var sampleCount = 0;
+      var smoothedDb = null;
 
-      // Khôi phục mức độ nhạy đã lưu (nếu có)
+      // ========================================================================
+      // LOGIC ĐỒNG HỒ ĐẾM NGƯỢC (PHÚT : GIÂY)
+      // ========================================================================
+      var cdConfiguredSeconds = 300;
       try {
-        const savedGain = parseFloat(localStorage.getItem(GAIN_STORAGE_KEY));
+        var savedCd = parseInt(localStorage.getItem(CD_STORAGE_KEY), 10);
+        if (!isNaN(savedCd) && savedCd > 0 && savedCd <= 5999) {
+          cdConfiguredSeconds = savedCd;
+        }
+      } catch (e) {}
+
+      var cdRemainingSeconds = cdConfiguredSeconds;
+      var cdIntervalId = null;
+      var cdIsRunning = false;
+
+      function padZero(num) {
+        return num < 10 ? "0" + num : String(num);
+      }
+
+      function formatCountdown(totalSec) {
+        var mins = Math.floor(totalSec / 60);
+        var secs = totalSec % 60;
+        return padZero(mins) + ":" + padZero(secs);
+      }
+
+      function renderCountdown() {
+        if (cdRemainingSeconds <= 0 && !cdIsRunning) {
+          countdownDisplay.textContent = "HẾT GIỜ";
+          countdownBox.classList.add("is-finished");
+        } else {
+          countdownDisplay.textContent = formatCountdown(cdRemainingSeconds);
+          countdownBox.classList.remove("is-finished");
+        }
+      }
+
+      function playCountdownEndBeep() {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var now = ctx.currentTime;
+          var offsets = [0, 0.25, 0.5];
+          for (var k = 0; k < offsets.length; k++) {
+            var offset = offsets[k];
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(880, now + offset);
+            gain.gain.setValueAtTime(0.15, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.19);
+          }
+          setTimeout(function () {
+            ctx.close().catch(function () {});
+          }, 1200);
+        } catch (e) {}
+      }
+
+      function stopCountdown() {
+        cdIsRunning = false;
+        if (cdIntervalId) {
+          clearInterval(cdIntervalId);
+          cdIntervalId = null;
+        }
+        cdToggleBtn.textContent = "▶";
+        cdToggleBtn.classList.remove("cd-running");
+        cdToggleBtn.classList.add("cd-start");
+      }
+
+      function startCountdown() {
+        if (cdRemainingSeconds <= 0) {
+          cdRemainingSeconds = cdConfiguredSeconds;
+        }
+        countdownBox.classList.remove("is-finished");
+        cdIsRunning = true;
+        cdToggleBtn.textContent = "⏸";
+        cdToggleBtn.classList.remove("cd-start");
+        cdToggleBtn.classList.add("cd-running");
+
+        cdIntervalId = setInterval(function () {
+          cdRemainingSeconds--;
+          if (cdRemainingSeconds <= 0) {
+            cdRemainingSeconds = 0;
+            stopCountdown();
+            renderCountdown();
+            playCountdownEndBeep();
+          } else {
+            renderCountdown();
+          }
+        }, 1000);
+      }
+
+      function resetCountdown() {
+        stopCountdown();
+        cdRemainingSeconds = cdConfiguredSeconds;
+        renderCountdown();
+      }
+
+      cdMinInput.value = Math.floor(cdConfiguredSeconds / 60);
+      cdSecInput.value = cdConfiguredSeconds % 60;
+      renderCountdown();
+
+      cdToggleBtn.addEventListener("click", function () {
+        if (cdIsRunning) {
+          stopCountdown();
+        } else {
+          startCountdown();
+        }
+      });
+
+      cdResetBtn.addEventListener("click", resetCountdown);
+
+      cdSettingsBtn.addEventListener("click", function () {
+        cdSetupRow.classList.toggle("open");
+        if (cdSetupRow.classList.contains("open")) {
+          cdMinInput.value = Math.floor(cdConfiguredSeconds / 60);
+          cdSecInput.value = cdConfiguredSeconds % 60;
+        }
+      });
+
+      cdApplyBtn.addEventListener("click", function () {
+        var mins = parseInt(cdMinInput.value, 10);
+        var secs = parseInt(cdSecInput.value, 10);
+        if (isNaN(mins) || mins < 0) mins = 0;
+        if (mins > 99) mins = 99;
+        if (isNaN(secs) || secs < 0) secs = 0;
+        if (secs > 59) secs = 59;
+
+        var total = mins * 60 + secs;
+        if (total > 0) {
+          cdConfiguredSeconds = total;
+          try {
+            localStorage.setItem(CD_STORAGE_KEY, String(cdConfiguredSeconds));
+          } catch (e) {}
+          resetCountdown();
+          cdSetupRow.classList.remove("open");
+        }
+      });
+
+      // ========================================================================
+      // LOGIC HIỆU CHỈNH ĐỘ NHẠY (-30 ĐẾN +30 DB) & ĐO TIẾNG ỒN
+      // ========================================================================
+      try {
+        var savedGain = parseFloat(localStorage.getItem(GAIN_STORAGE_KEY));
         if (!isNaN(savedGain) && savedGain >= -30 && savedGain <= 30) {
           micGainOffset = savedGain;
         }
@@ -916,21 +1186,24 @@
       function updateGainUI(val) {
         micGainOffset = Math.max(-30, Math.min(30, Number(val)));
         gainSlider.value = micGainOffset;
-        const sign = micGainOffset > 0 ? "+" : "";
-        gainValueBadge.textContent = `${sign}${micGainOffset.toFixed(1)} dB`;
+        var sign = micGainOffset > 0 ? "+" : "";
+        gainValueBadge.textContent = sign + micGainOffset.toFixed(1) + " dB";
         try {
-          localStorage.setItem(GAIN_STORAGE_KEY, micGainOffset.toString());
+          localStorage.setItem(GAIN_STORAGE_KEY, String(micGainOffset));
         } catch (e) {}
       }
 
-      // Khởi tạo hiển thị độ nhạy ban đầu
       updateGainUI(micGainOffset);
 
       function showAlert(title, message, tips) {
         alertTitle.textContent = title;
         alertMessage.textContent = message;
         if (tips && tips.length > 0) {
-          alertTips.innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
+          var html = "";
+          for (var j = 0; j < tips.length; j++) {
+            html += "<li>" + tips[j] + "</li>";
+          }
+          alertTips.innerHTML = html;
           alertTips.style.display = "block";
         } else {
           alertTips.style.display = "none";
@@ -943,25 +1216,23 @@
         alertBox.classList.remove("show");
       }
 
-      // Giữ màn hình điện thoại không bị tắt khi đang đo
-      async function requestWakeLock() {
+      function requestWakeLock() {
         try {
           if ("wakeLock" in navigator) {
-            wakeLock = await navigator.wakeLock.request("screen");
+            navigator.wakeLock.request("screen").then(function (lock) {
+              wakeLock = lock;
+            }).catch(function () {});
           }
         } catch (e) {}
       }
 
       function releaseWakeLock() {
         if (wakeLock) {
-          wakeLock.release().catch(() => {});
+          wakeLock.release().catch(function () {});
           wakeLock = null;
         }
       }
 
-      /**
-       * Cập nhật giao diện phân loại theo mức tiếng ồn
-       */
       function updateClassificationUI(db) {
         legendLevel1.classList.remove("active-1");
         legendLevel2.classList.remove("active-2");
@@ -972,10 +1243,9 @@
 
         gaugeStatusBadge.classList.remove("state-level-1", "state-level-2", "state-over");
 
-        let activeColor = "#10b981";
+        var activeColor = "#10b981";
 
         if (db < 35) {
-          // Mức 1: Dưới 35 dBA
           activeColor = "#10b981";
           gaugeStatusBadge.classList.add("state-level-1");
           gaugeStatusTitle.textContent = "ĐƯỢC";
@@ -984,7 +1254,6 @@
           legendLevel1.classList.add("active-1");
           tagLevel1.textContent = "● ĐANG Ở MỨC NÀY";
         } else if (db <= 50) {
-          // Mức 2: Từ 35 đến 50 dBA
           activeColor = "#f59e0b";
           gaugeStatusBadge.classList.add("state-level-2");
           gaugeStatusTitle.textContent = "ỒN ÀO";
@@ -993,7 +1262,6 @@
           legendLevel2.classList.add("active-2");
           tagLevel2.textContent = "● ĐANG Ở MỨC NÀY";
         } else {
-          // Vượt ngưỡng: Trên 50 dBA
           activeColor = "#ef4444";
           gaugeStatusBadge.classList.add("state-over");
           gaugeStatusTitle.textContent = "KHÔNG CHẤP NHẬN ĐƯỢC. PHẠT";
@@ -1003,72 +1271,63 @@
           tagOver.textContent = "● ĐANG Ở MỨC NÀY";
         }
 
-        // Cập nhật màu số, cung đồng hồ và thanh mức
         dbDisplay.style.color = activeColor;
         gaugeActiveArc.style.stroke = activeColor;
         levelBarFill.style.backgroundColor = activeColor;
         meterCard.style.borderColor = activeColor;
       }
 
-      /**
-       * Cập nhật vị trí cung đồng hồ và thanh tiến trình
-       */
       function updateMeterVisuals(db) {
-        const clamped = Math.max(0, Math.min(MAX_SCALE_DB, db));
-        const ratio = clamped / MAX_SCALE_DB;
+        var clamped = Math.max(0, Math.min(MAX_SCALE_DB, db));
+        var ratio = clamped / MAX_SCALE_DB;
 
-        const dashOffset = ARC_LENGTH * (1 - ratio);
+        var dashOffset = ARC_LENGTH * (1 - ratio);
         gaugeActiveArc.style.strokeDashoffset = dashOffset.toFixed(1);
 
-        levelBarFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+        levelBarFill.style.width = (ratio * 100).toFixed(1) + "%";
 
         dbDisplay.textContent = db.toFixed(1);
-        statCurrent.textContent = `${db.toFixed(1)}`;
+        statCurrent.textContent = db.toFixed(1);
       }
 
-      /**
-       * Vòng lặp phân tích tín hiệu âm thanh theo thời gian thực
-       */
       function processAudioLoop() {
         if (!isRunning || !analyserNode) return;
 
-        // Đảm bảo AudioContext luôn chạy trên iOS Safari
         if (audioContext && audioContext.state === "suspended") {
-          audioContext.resume().catch(() => {});
+          audioContext.resume().catch(function () {});
         }
 
-        const bufferLength = analyserNode.frequencyBinCount;
-        const freqData = new Float32Array(bufferLength);
+        var bufferLength = analyserNode.frequencyBinCount;
+        var freqData = new Float32Array(bufferLength);
         analyserNode.getFloatFrequencyData(freqData);
 
-        const sampleRate = audioContext.sampleRate;
-        const binWidth = sampleRate / analyserNode.fftSize;
+        var sampleRate = audioContext.sampleRate;
+        var binWidth = sampleRate / analyserNode.fftSize;
 
-        let weightedPowerSum = 0;
+        var weightedPowerSum = 0;
 
-        for (let i = 1; i < bufferLength; i++) {
-          const f = i * binWidth;
+        for (var i = 1; i < bufferLength; i++) {
+          var f = i * binWidth;
           if (f < 20 || f > 20000) continue;
 
-          const f2 = f * f;
-          const num = 12194 * 12194 * f2 * f2;
-          const den =
+          var f2 = f * f;
+          var num = 12194 * 12194 * f2 * f2;
+          var den =
             (f2 + 20.6 * 20.6) *
             Math.sqrt((f2 + 107.7 * 107.7) * (f2 + 737.9 * 737.9)) *
             (f2 + 12194 * 12194);
 
-          const aWeightGain = num / den;
-          const dbBin = freqData[i];
+          var aWeightGain = num / den;
+          var dbBin = freqData[i];
 
           if (isFinite(dbBin) && dbBin > -140) {
-            const linearPower = Math.pow(10, dbBin / 10) * (aWeightGain * aWeightGain);
+            var linearPower = Math.pow(10, dbBin / 10) * (aWeightGain * aWeightGain);
             weightedPowerSum += linearPower;
           }
         }
 
-        let dbfsA = weightedPowerSum > 0 ? 10 * Math.log10(weightedPowerSum) : -90;
-        // Cộng thêm hệ số bù độ nhạy micro (-30 đến +30 dB)
-        let estimatedDba = dbfsA + 94 + micGainOffset;
+        var dbfsA = weightedPowerSum > 0 ? 10 * Math.log10(weightedPowerSum) : -90;
+        var estimatedDba = dbfsA + 94 + micGainOffset;
 
         estimatedDba = Math.max(10, Math.min(130, estimatedDba));
 
@@ -1082,7 +1341,7 @@
         if (smoothedDb > maxDb) maxDb = smoothedDb;
         sumDb += smoothedDb;
         sampleCount++;
-        const avgDb = sumDb / sampleCount;
+        var avgDb = sumDb / sampleCount;
 
         statMin.textContent = minDb.toFixed(1);
         statMax.textContent = maxDb.toFixed(1);
@@ -1094,9 +1353,6 @@
         animationFrameId = requestAnimationFrame(processAudioLoop);
       }
 
-      /**
-       * Bắt đầu thu âm từ Micro (Tương thích Android Chrome & iPhone Safari)
-       */
       async function startMeasuring() {
         try {
           if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
@@ -1104,8 +1360,8 @@
               "Trình duyệt điện thoại chặn Micro do mở trực tiếp tệp tin",
               "Trên điện thoại Android và iPhone, trình duyệt không cho phép bật Micro nếu mở trực tiếp từ bộ nhớ máy (file://).",
               [
-                "Hãy đưa tệp HTML này lên một link web có HTTPS (ví dụ: GitHub Pages, Netlify, Google Drive/Apps Script) hoặc mở qua localhost.",
-                "Trên iPhone: bắt buộc mở bằng trình duyệt Safari (hoặc Chrome iOS) qua đường dẫn HTTPS."
+                "Hãy mở qua đường link HTTPS (GitHub Pages: https://gv-hocsinh.github.io/doamthanh/) hoặc localhost.",
+                "Trên iPhone: mở bằng Safari qua đường dẫn HTTPS."
               ]
             );
             return;
@@ -1119,7 +1375,7 @@
             return;
           }
 
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!audioContext) {
             audioContext = new AudioCtx();
           }
@@ -1127,7 +1383,7 @@
             await audioContext.resume();
           }
 
-          const audioConstraints = isIOS
+          var audioConstraints = isIOS
             ? { audio: true, video: false }
             : {
                 audio: {
@@ -1165,15 +1421,15 @@
           processAudioLoop();
         } catch (err) {
           console.error("Lỗi truy cập micro:", err);
-          let title = "Không thể truy cập Micro";
-          let msg = "Vui lòng cấp quyền sử dụng Micro cho trang web này.";
-          let tips = [];
+          var title = "Không thể truy cập Micro";
+          var msg = "Vui lòng cấp quyền sử dụng Micro cho trang web này.";
+          var tips = [];
 
           if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
             title = "Quyền truy cập Micro bị từ chối";
             msg = "Bạn đã từ chối hoặc trình duyệt đang khóa quyền Micro.";
             tips = [
-              "Trên iPhone (Safari): Chạm vào biểu tượng 'aA' hoặc biểu tượng ổ khóa trên thanh địa chỉ → Cài đặt trang web → Micro → Cho phép.",
+              "Trên iPhone (Safari): Chạm vào biểu tượng 'aA' hoặc ổ khóa trên thanh địa chỉ → Cài đặt trang web → Micro → Cho phép.",
               "Trên Android (Chrome): Chạm vào biểu tượng ổ khóa cạnh tên miền → Quyền → Micro → Cho phép."
             ];
           } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
@@ -1185,9 +1441,6 @@
         }
       }
 
-      /**
-       * Tạm dừng đo và giải phóng luồng micro
-       */
       function stopMeasuring() {
         isRunning = false;
         if (animationFrameId) {
@@ -1196,7 +1449,10 @@
         }
 
         if (microphoneStream) {
-          microphoneStream.getTracks().forEach((track) => track.stop());
+          var tracks = microphoneStream.getTracks();
+          for (var t = 0; t < tracks.length; t++) {
+            tracks[t].stop();
+          }
           microphoneStream = null;
         }
 
@@ -1215,9 +1471,6 @@
         micStatusText.textContent = "Đã tạm dừng";
       }
 
-      /**
-       * Đặt lại toàn bộ chỉ số thống kê
-       */
       function resetStats() {
         minDb = Infinity;
         maxDb = -Infinity;
@@ -1233,13 +1486,13 @@
         if (!isRunning) {
           dbDisplay.textContent = "--.-";
           dbDisplay.style.color = "#94a3b8";
-          gaugeActiveArc.style.strokeDashoffset = ARC_LENGTH.toString();
+          gaugeActiveArc.style.strokeDashoffset = String(ARC_LENGTH);
           levelBarFill.style.width = "0%";
           meterCard.style.borderColor = "var(--border-color)";
 
           gaugeStatusBadge.classList.remove("state-level-1", "state-level-2", "state-over");
           gaugeStatusTitle.textContent = "SẴN SÀNG";
-          gaugeStatusSub.textContent = "Nhấn \"Bắt đầu đo\"";
+          gaugeStatusSub.textContent = 'Nhấn "Bắt đầu đo"';
 
           legendLevel1.classList.remove("active-1");
           legendLevel2.classList.remove("active-2");
@@ -1253,32 +1506,29 @@
         }
       }
 
-      // Sự kiện điều chỉnh độ nhạy (-30 đến +30 dB)
-      gainSlider.addEventListener("input", (e) => {
+      gainSlider.addEventListener("input", function (e) {
         updateGainUI(e.target.value);
       });
 
-      gainDecBtn.addEventListener("click", () => {
+      gainDecBtn.addEventListener("click", function () {
         updateGainUI(micGainOffset - 0.5);
       });
 
-      gainIncBtn.addEventListener("click", () => {
+      gainIncBtn.addEventListener("click", function () {
         updateGainUI(micGainOffset + 0.5);
       });
 
-      gainResetBtn.addEventListener("click", () => {
+      gainResetBtn.addEventListener("click", function () {
         updateGainUI(0);
       });
 
-      // Tự động tạm dừng nếu người dùng khóa màn hình hoặc chuyển sang ứng dụng khác trên điện thoại
-      document.addEventListener("visibilitychange", () => {
+      document.addEventListener("visibilitychange", function () {
         if (document.hidden && isRunning) {
           stopMeasuring();
         }
       });
 
-      // Gán sự kiện nút bấm chính
-      toggleBtn.addEventListener("click", () => {
+      toggleBtn.addEventListener("click", function () {
         if (isRunning) {
           stopMeasuring();
         } else {
